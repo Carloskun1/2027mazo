@@ -1,34 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>WebKitty</title>
+    <title>DCM WEBKIT HOST</title>
     <meta name="description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05." />
-    <meta name="author" content="ArabPixel">
+        content="DCM WEBKIT HOST — host de exploits PS4 con identidad DCM para 4.50-5.07 y 6.00-14.05. Núcleo central de ejecución, telemetría de firmware, HEN y payloads." />
+    <meta name="author" content="DCM · basado en WebKitty de ArabPixel">
     <meta name="keywords"
-        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
-
+        content="DCM WEBKIT HOST, DCM RECORDS, PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, GoldHEN, PS4HEN, nexHEN, slopkit, relapse">
+    <meta name="theme-color" content="#050508">
 
     <!-- Facebook / Discord / WhatsApp -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="WebKitty">
+    <meta property="og:title" content="DCM WEBKIT HOST">
     <meta property="og:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
-    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="http://webkitty.arabpixel.net">
+        content="DCM WEBKIT HOST — host de exploits PS4 con identidad DCM para 4.50-5.07 y 6.00-14.05.">
+    <meta property="og:image" content="./includes/assets/icons/dcm-logo.svg">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="WebKitty">
+    <meta name="twitter:title" content="DCM WEBKIT HOST">
     <meta name="twitter:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
-    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+        content="DCM WEBKIT HOST — host de exploits PS4 con identidad DCM para 4.50-5.07 y 6.00-14.05.">
+    <meta name="twitter:image" content="./includes/assets/icons/dcm-logo.svg">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/svg+xml" href="./includes/assets/icons/dcm-mark.svg">
+    <link rel="preload" href="./includes/assets/fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./includes/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
+    <link rel="stylesheet" id="dcm-stylesheet" href="./includes/css/dcm.css">
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
@@ -52,8 +55,9 @@
         var isCurrentHTTPS = window.location.protocol === 'https:';
         if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
             if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
+                // Keep the user on the current DCM host (same host, http scheme) instead of the original domain.
                 window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
+                window.location.href = "http://" + window.location.host + window.location.pathname + window.location.search;
             } else {
                 localStorage.setItem("dontHTTPS", "1");
             }
@@ -61,15 +65,29 @@
     </script>
 </head>
 
-<body class="bg-gray-900 text-white">
+<body class="bg-gray-900 text-white dcm">
+    <div class="dcm-backdrop" aria-hidden="true">
+        <div class="dcm-grid"></div>
+        <div class="dcm-glow dcm-glow-a"></div>
+        <div class="dcm-glow dcm-glow-b"></div>
+    </div>
     <main class="mainContainer">
         <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
             opacity-100">
             <!-- Header Buttons -->
-            <header class="absolute top-6 left-6 flex space-x-3 rtl:space-x-reverse z-10">
+            <header class="dcm-topbar flex space-x-3 rtl:space-x-reverse">
+                <a class="dcm-brand" href="#initial-screen" aria-label="DCM WEBKIT HOST — inicio">
+                    <img class="dcm-brand-logo" src="./includes/assets/icons/dcm-mark.svg"
+                        alt="Marca DCM: núcleo hexagonal" width="44" height="44">
+                    <span class="dcm-brand-text">
+                        <span class="dcm-brand-name">DCM <strong>WEBKIT HOST</strong></span>
+                        <span class="dcm-brand-sub">SISTEMA DCM · ENLACE ACTIVO</span>
+                    </span>
+                </a>
+                <div class="dcm-header-actions">
                 <div>
                     <button onclick="settingsPopup()"
-                        class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        class="settings-btn dcm-icon-btn"
                         title="Settings">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                             class="bi bi-gear" viewBox="0 0 16 16">
@@ -103,47 +121,93 @@
                     </button>
                 </div>
                 <button id="updateCache"
-                    class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
+                    class="dcm-icon-btn dcm-icon-btn-text">
                     Update Cache
                 </button>
+                </div>
             </header>
 
-            <!-- PS Button -->
-            <button id="pslogo">
-                <div id="ps-logo-container"
-                    class="relative group cursor-pointer flex flex-col items-center justify-center p-8 rounded-full bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:scale-102">
-                    <svg id="ps-logo" class="w-32 h-32 transition-all duration-500 ease-in-out" viewBox="0 0 32 32"
-                        fill="#3B82F6" xmlns="http://www.w3.org/2000/svg">
-                        <g id="SVGRepo_iconCarrier">
-                            <path
-                                d="M0.69116 21.9548C-0.506476 22.7935 -0.284724 24.2384 2.44769 25.1419C5.18011 26.0455 8.35603 26.2323 11.1505 25.729C11.0707 25.729 11.3102 25.729 11.1505 25.729V22.8774L8.43588 23.8C7.39792 24.1355 6.35997 24.2194 5.32202 23.9677C4.5236 23.7161 4.68328 23.2129 5.64139 22.7935L11.1505 20.7806V17.6774L3.48565 20.4452C2.52754 20.7806 1.56943 21.2839 0.69116 21.9548ZM19.2146 9.37419V17.5097C22.4881 19.1871 25.0431 17.5097 25.0431 13.1484C25.0431 8.70323 23.5261 6.69032 19.1348 5.09677C16.8193 4.25806 14.4241 3.50323 12.0288 3V27.2387L17.6178 29V8.61935C17.6178 7.69677 17.6178 7.02581 18.2565 7.27742C19.1348 7.52903 19.2146 8.45161 19.2146 9.37419ZM29.5941 20.0258C27.2787 19.1871 24.8036 18.8516 22.4083 19.1032C21.0779 19.1906 19.8294 19.5869 18.5759 20.0258V23.2968L23.7656 21.2839C24.8036 20.9484 25.8415 20.8645 26.8795 21.1161C27.6779 21.3677 27.5182 21.871 26.5601 22.2903L18.5759 25.3935V28.5806L29.5941 24.3032C30.3925 23.9677 31.1111 23.5484 31.7499 22.8774C32.3088 22.0387 32.0692 20.8645 29.5941 20.0258Z">
-                            </path>
-                        </g>
-                    </svg>
+            <div class="dcm-home-body">
+                <div class="dcm-hero-copy">
+                    <p class="dcm-eyebrow"><span class="dcm-dot" aria-hidden="true"></span>SISTEMA DCM · ENLACE ACTIVO</p>
+                    <h1 class="dcm-headline">EJECUTA EL <span class="dcm-headline-accent">NÚCLEO</span></h1>
+                    <p class="dcm-lead">Firmware detectado, HEN seleccionado y estado del exploit se leen de un vistazo,
+                        sin capas ni menús. El núcleo central ejecuta; el resto de la pantalla solo informa.</p>
+                    <ul class="dcm-specs" aria-label="Arquitectura del sistema DCM">
+                        <li><span>01</span> Núcleo central de ejecución</li>
+                        <li><span>02</span> Anillo de estado HEN y firmware</li>
+                        <li><span>03</span> Permisos y tarjetas de estado</li>
+                    </ul>
                 </div>
-            </button>
-            <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
-            <button onclick="clearInterval(autoJbInterval);"
-                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
-                id="stopAutoJb">
-                Stop Auto Jailbreak
-            </button>
 
-            <div class="compatibilityMessage">
-                <p id="PS4FW" class="text-white/70 text-lg mt-4">-</p>
-                <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
+                <div class="dcm-core-stage">
+                    <div class="dcm-core-orbit" aria-hidden="true">
+                        <span class="dcm-orbit dcm-orbit-1"></span>
+                        <span class="dcm-orbit dcm-orbit-2"></span>
+                        <span class="dcm-orbit dcm-orbit-3"></span>
+                    </div>
+                    <!-- PS Button -->
+                    <button id="ps-logo-container" type="button"
+                        class="dcm-core-button relative group cursor-pointer flex flex-col items-center justify-center p-8 rounded-full bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:scale-102"
+                        aria-label="Iniciar jailbreak">
+                    <svg id="ps-logo" class="w-32 h-32 transition-all duration-500 ease-in-out" viewBox="0 0 120 120"
+                        fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="dcmCoreGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#6FC3FF" />
+                                <stop offset="0.5" stop-color="#087BFF" />
+                                <stop offset="1" stop-color="#853BFF" />
+                            </linearGradient>
+                        </defs>
+                        <polygon points="60,10 101,33.5 101,86.5 60,110 19,86.5 19,33.5"
+                            stroke="url(#dcmCoreGrad)" stroke-width="2.5" opacity="0.9" />
+                        <polygon points="60,22 92,40 92,80 60,98 28,80 28,40" stroke="#087BFF"
+                            stroke-opacity="0.35" stroke-width="1" />
+                        <ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(-28 60 60)" stroke="#853BFF"
+                            stroke-opacity="0.65" stroke-width="1.5" />
+                        <path d="M60 36 L79 70 L41 70 Z" stroke="#F2F4FF" stroke-width="2.4" />
+                        <path d="M60 48 L68 60 L60 72 L52 60 Z" fill="#087BFF" />
+                        <circle cx="60" cy="60" r="4.5" fill="#F2F4FF" />
+                        <circle cx="101" cy="40" r="3" fill="#6FC3FF" />
+                    </svg>
+                </button>
+                <div class="dcm-core-readout">
+                    <span class="dcm-core-kicker">NÚCLEO CENTRAL DE EJECUCIÓN</span>
+                    <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
+                </div>
+                    <button onclick="clearInterval(autoJbInterval);"
+                        class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors dcm-danger-btn"
+                        id="stopAutoJb">
+                        Stop Auto Jailbreak
+                    </button>
+                    <a class="hidden secondHostBtn dcm-external-link"
+                        href="./" style="text-decoration: none;">Load
+                        payloads using a PayLoader - External link</a>
+                </div>
             </div>
-            <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
-                <button
-                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                    payloads using a PayLoader - External link</button>
-            </a>
+
+            <div class="dcm-telemetry" aria-label="Telemetría del sistema">
+                <article class="dcm-card dcm-telemetry-card">
+                    <div class="dcm-card-head">
+                        <span class="dcm-card-index">01</span>
+                        <span class="dcm-card-kicker">TELEMETRÍA</span>
+                    </div>
+                    <h2 class="dcm-card-title">FIRMWARE DETECTADO</h2>
+                    <div class="compatibilityMessage">
+                        <p id="PS4FW" class="text-white/70 text-lg mt-4 dcm-readout">-</p>
+                    </div>
+                    <span class="dcm-card-note">Compatibilidad del núcleo según la consola detectada.</span>
+                </article>
 
             <!-- Jailbreak flavor options -->
-            <div id="choosejb-initial" class="bg-gray-800 p-6 rounded-lg shadow-xl text-center">
-                <h3 class="text-xl font-semibold mb-4">Choose your HEN flavor</h3>
-                <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
+            <article id="choosejb-initial"
+                class="dcm-card dcm-telemetry-card bg-gray-800 p-6 rounded-lg shadow-xl text-center">
+                <div class="dcm-card-head">
+                    <span class="dcm-card-index">02</span>
+                    <span class="dcm-card-kicker">ANILLO DE ESTADO</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-4 dcm-card-title">Choose your HEN flavor</h3>
+                <div class="dcm-hen-options flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
                     <label
                         class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
                         id="goldhen-label-initial">
@@ -164,22 +228,55 @@
                         <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
                     </label>
                 </div>
+            </article>
+
+                <article class="dcm-card dcm-telemetry-card">
+                    <div class="dcm-card-head">
+                        <span class="dcm-card-index">03</span>
+                        <span class="dcm-card-kicker">ESTADO DEL EXPLOIT</span>
+                    </div>
+                    <h2 class="dcm-card-title">CADENA ACTIVA</h2>
+                    <p class="dcm-readout dcm-readout-accent" id="dcm-home-state">EN ESPERA</p>
+                    <p id="exploitChainLabel" class="text-white/70 text-lg mb-4 dcm-card-note">-</p>
+                    <span class="dcm-card-note">Estado en vivo del núcleo de ejecución.</span>
+                </article>
             </div>
 
-            <!-- Scroll Down Icon -->
-            <button id="scrollDown" class="absolute bottom-10 cursor-pointer"
-                onclick="ui.exploitScreen.scrollIntoView({block: 'end'});">
-                <svg xmlns="http://www.w3.org/2000/svg" width="30" fill="currentColor" viewBox="0 0 512 512">
-                    <polyline points="112 184 256 328 400 184"></polyline>
-                </svg>
-            </button>
+            <footer class="dcm-home-footer">
+                <span class="dcm-footer-mark">DCM RECORDS · DCM DEVELOPER</span>
+                <button id="scrollDown" class="dcm-scroll-cue"
+                    onclick="ui.exploitScreen.scrollIntoView({block: 'end'});"
+                    aria-label="Abrir Exploit Center">
+                    <span>EXPLOIT CENTER</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 512 512"
+                        aria-hidden="true">
+                        <polyline points="112 184 256 328 400 184"></polyline>
+                    </svg>
+                </button>
+                <span class="dcm-footer-mark">A NEW DIMENSION OF TECHNOLOGY</span>
+            </footer>
         </section>
 
         <!-- Exploit section -->
         <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
+            <div class="dcm-center-header">
+                <a class="dcm-center-back" href="#initial-screen" aria-label="Volver al núcleo DCM">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 512 512"
+                        aria-hidden="true">
+                        <polyline points="112 328 256 184 400 328"></polyline>
+                    </svg>
+                    <span>NÚCLEO</span>
+                </a>
+                <div class="dcm-center-title">
+                    <p class="dcm-eyebrow">EXPLOIT CENTER · PAYLOAD CENTER</p>
+                    <h2>CENTRO DE EJECUCIÓN</h2>
+                </div>
+                <div class="dcm-status-chip"><span class="dcm-dot" aria-hidden="true"></span>ENLACE DCM</div>
+            </div>
             <div id="exploitContainer" class="grid md:grid-cols-2">
                 <!-- Exploit console panel -->
                 <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
+                    <p class="dcm-panel-kicker">EXPLOIT CENTER · ESTADO</p>
                     <div class="flex justify-between w-auto" style="align-items: baseline;">
                         <h2 class="text-xl font-semibold mb-4" id="state">Exploit status</h2>
                         <button id="successRate" style="white-space: nowrap;"
@@ -234,6 +331,7 @@
 
                 <!-- Payloads section -->
                 <div id="payloadsSection" class="gap-4 bg-gray-800 p-6 rounded-lg flex flex-col h-full">
+                    <p class="dcm-panel-kicker">PAYLOAD CENTER · TOOLS / HOMEBREW / LINUX</p>
                     <div class="flex justify-between">
                         <div>
                             <h2 class="text-xl font-semibold mb-4" id="payloads-section-title">
@@ -421,12 +519,9 @@
                         </div>
                     </div>
                     <a hidden
-                        class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
-                        <button
-                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                            payloads using a payload loader - External link</button>
-                    </a>
+                        class="secondHostBtn dcm-external-link w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                        href="./" style="text-decoration: none;">Load
+                        payloads using a payload loader - External link</a>
                 </div>
             </div>
         </section>
@@ -437,7 +532,7 @@
     <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
         id="about-popup-overlay">
         <div id="about-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
-            <h2 class="text-2xl font-bold">About WebKitty</h2>
+            <h2 class="text-2xl font-bold">Acerca de DCM WEBKIT HOST</h2>
             <div class="space-y-2 text-white/80">
                 <p>Version: 2.0</p>
                 <p>A feature rich exploit host to jailbreak your PS4</p>
@@ -491,8 +586,18 @@
                 <p>Payloads' devs</p>
             </div>
 
+            <div class="dcm-about-credit">
+                <img src="./includes/assets/icons/dcm-mark.svg" alt="Marca DCM" width="40" height="40">
+                <div class="dcm-about-credit-copy">
+                    <span class="dcm-about-credit-title">DCM WEBKIT HOST</span>
+                    <span>Visual Design &amp; Customization: DCM.</span>
+                    <span>Personalización, identidad y diseño: DCM.</span>
+                    <span class="dcm-about-credit-tags">DCM · DCM RECORDS · DCM DEVELOPER</span>
+                </div>
+            </div>
+
             <button onclick="aboutPopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors dcm-primary-btn"
                 id="close-about">Close</button>
         </div>
     </div>
@@ -502,7 +607,7 @@
         id="settings-popup-overlay">
         <div id="settings-popup"
             class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <h2 class="text-2xl font-bold mb-4">WebKitty settings</h2>
+            <h2 class="text-2xl font-bold mb-4">Ajustes DCM</h2>
             <!-- Choose GoldHEN version -->
             <div id="chooseGoldHEN" class="mb-4">
                 <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
@@ -659,7 +764,7 @@
     <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
         id="theme-popup-overlay">
         <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
+            <h2 class="text-2xl font-bold mb-4">Personalización DCM</h2>
             <!-- Language chooser -->
             <div id="chooselang" class="mb-6">
                 <h3 class="text-lg font-semibold mb-2">Language</h3>
@@ -743,31 +848,31 @@
                 </div>
             </div>
             <div id="chooseTheme" class="mb-4 flex">
-                <h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
+                <h3 class="text-lg font-semibold mb-2" id="layout">Diseño</h3>
                 <div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
-                        <p id="defaultTheme">Default</p>
+                        <p id="defaultTheme">Panel DCM</p>
                     </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="theme" value="compact" onchange="setLayout(this.value);">
-                        <p id="compactTheme">Compact</p>
+                        <p id="compactTheme">Compacto</p>
                     </label>
                 </div>
                 <!-- Color  -->
-                <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
+                <h3 class="text-lg font-semibold mb-2" id="themeWord">Energía</h3>
                 <div class="radio-group space-y-2 flex flex-wrap" id="colors">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
-                        <p id="defaultColor">Default</p>
+                        <p id="defaultColor">Núcleo azul</p>
                     </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="vibrant" onchange="setTheme(this.value);">
-                        <p id="vibrantColor">Vibrant</p>
+                        <p id="vibrantColor">Pulso violeta</p>
                     </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
-                        <p id="catppuccinoColor">Catppuccino</p>
+                        <p id="catppuccinoColor">Aurora fría</p>
                     </label>
                 </div>
             </div>
@@ -893,6 +998,7 @@
     <script src="./includes/js/autoJbRetry.js"></script>
     <script src="./includes/js/events.js"></script>
     <script src="./includes/js/payloadsHandler.js"></script>
+    <script src="./includes/js/dcm-ui.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (window.abortLoading) return;

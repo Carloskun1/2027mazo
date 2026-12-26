@@ -1,49 +1,58 @@
 <div align="center">
 
-# WebKitty
+# DCM WEBKIT HOST
 
-<img src="includes/assets/icons/webkitty.svg" width="220" alt="WebKitty Logo">
+<img src="includes/assets/icons/dcm-logo.svg" width="260" alt="DCM WEBKIT HOST">
 
-**A modular collection of WebKit-based exploit chains for the PlayStation 4.**
+**Host de cadenas de exploits basadas en WebKit para PlayStation 4, con identidad visual DCM.**
 
-*(Formerly known as PSFree Enhanced)*
+Basado en el proyecto original **WebKitty** de **ArabPixel** (antes PSFree Enhanced).
+El motor de exploits, payloads, scripts y compatibilidad de firmware se conservan sin cambios; esta versión aplica una capa visual e identidad DCM.
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/ArabPixel/WebKitty)](https://github.com/ArabPixel/WebKitty/issues)
-[![GitHub stars](https://img.shields.io/github/stars/ArabPixel/WebKitty)](https://github.com/ArabPixel/WebKitty/stargazers)
 
-[Features](#features) • [Firmware Compatibility](#supported-by-this-repository) • [Deployment](#deployment--hosting) • [Screenshots](#screenshots) • [Contributing](#contribution) • [Credits](#credits)
+[Características](#características) • [Compatibilidad](#compatibilidad-de-firmware) • [Despliegue](#despliegue-y-alojamiento) • [Créditos](#créditos)
 
 </div>
 
 ---
 
-## Features
+## Identidad visual DCM
 
-### Core Exploit & Execution
-- **Auto-detection:** Automatically detects console type and firmware version.
-- **WebKit Exploits:** Entry point via the console's web browser.
-- **Kernel Exploits:** Escalates privileges to kernel level.
-- **Payload Loader:** After successful kernel exploitation, payloads or listens for incoming payloads on port `9020`.
-- **Barebone Jailbreak Experience option:** Executes the exploit in a minimal DOM footprint and automatically redirects back to the main page upon completion.
-- **Firmware-Based Caching:** Caches *only* what your specific firmware version requires instead of caching everything offline.
-
-### Interface & Customization
-- **Themes & Layouts:** Customizable layout modes with independent theme options.
-- **HEN Flavor Selector:** Toggle between **HEN**, **nexHEN** and **GoldHEN**, with integrated GoldHEN version selection.
-- **Descriptive Payload Selection:** Clear descriptions and unsupported payload loading protection.
-- **Multilingual Support:** Dynamic language switcher.
-
-### Advanced Local & Network Features
-Offers expanded functionality when hosted locally on a PC or PS4 using **[PS4-Websrv](https://github.com/ArabPixel/ps4-websrv)**:
-- **Network Scanner:** Ability to scan the local network to find the PS4.
-- **Remote Payload Delivery:** Send the available or custom payloads from any smart device directly to the PS4.
+- **Núcleo DCM:** pantalla principal rediseñada con estética de sistema tecnológico de ciencia ficción.
+- **Temas DCM:** *Núcleo Azul*, *Pulso Violeta* y *Aurora Fría*.
+- **Tipografía propia:** Rajdhani para titulares y controles, Inter para texto.
+- **Marca DCM:** logotipo, favicon y créditos de personalización DCM.
+- **Sin cambios funcionales:** misma lógica de exploits, payloads y carga que la versión original.
 
 ---
 
-## Supported by this Repository
+## Características
 
-This table indicates firmware versions for which the *current version* of this repository provides a functional and tested exploit chain.
+### Exploit y ejecución
+- **Detección automática:** detecta el tipo de consola y la versión de firmware.
+- **Exploits WebKit:** punto de entrada desde el navegador de la consola.
+- **Exploits de kernel:** escalada de privilegios a nivel de kernel.
+- **Cargador de payloads:** tras la explotación del kernel, carga payloads o escucha en el puerto `9020`.
+- **Barebone Jailbreak Experience:** ejecuta el exploit con una huella DOM mínima y vuelve automáticamente a la página principal al terminar.
+- **Caché por firmware:** almacena en caché *solo* lo necesario para la versión de firmware detectada.
+
+### Interfaz
+- **Temas y diseños:** diseño estándar o compacto con temas visuales DCM independientes.
+- **Selector de HEN:** **HEN**, **nexHEN** y **GoldHEN**, con selección de versión de GoldHEN.
+- **Selección descriptiva de payloads:** descripciones claras y protección frente a payloads no soportados.
+- **Soporte multilingüe:** selector dinámico de idioma (español por defecto).
+
+### Funciones locales y de red
+Funciones ampliadas al alojar el proyecto en un PC o PS4 con **[PS4-Websrv](https://github.com/ArabPixel/ps4-websrv)**:
+- **Escáner de red:** escanea la red local para localizar la PS4.
+- **Envío remoto de payloads:** envía payloads disponibles o personalizados desde cualquier dispositivo a la PS4.
+
+---
+
+## Compatibilidad de firmware
+
+Esta tabla indica las versiones de firmware para las que la versión actual del repositorio ofrece una cadena de exploit funcional y probada.
 
 | Userland | Kernel | Firmware |
 | :--- | :---: | :--- |
@@ -53,153 +62,78 @@ This table indicates firmware versions for which the *current version* of this r
 | **PSFree** | Lapse | 7.00 - 9.60 |
 | **CSSFontFace** | Lapse | 7.00 - 11.02 |
 | **CSSFontFace** | Netctrl | 9.00 - 11.02 |
-| **Wobkot (Slopkit)**      | Lapse |   9.00 - 12.02 |
-| **Wobkot (Slopkit)**      | Afterglow |   9.00 - 14.02 |
-| **Slopkit**     | Lapse  |  10.00 - 12.02 |
-| **Slopkit**     | Netctrl  |  12.50 - 13.00 |
-| **Slopkit**     | Relapse  |  12.50 - 13.52 |
-| **Slopkit**     | Afterglow  |  14.00 - 14.02 |
-| **Slopkit**     | Blackpool  |  14.04 |
-| **-**     | -  |  14.05 |
+| **Wobkot (Slopkit)** | Lapse | 9.00 - 12.02 |
+| **Wobkot (Slopkit)** | Afterglow | 9.00 - 14.02 |
+| **Slopkit** | Lapse | 10.00 - 12.02 |
+| **Slopkit** | Netctrl | 12.50 - 13.00 |
+| **Slopkit** | Relapse | 12.50 - 13.52 |
+| **Slopkit** | Afterglow | 14.00 - 14.02 |
+| **Slopkit** | Blackpool | 14.04 |
+| **-** | - | 14.05 |
 | **HEN Payload Loader** | - | 5.05 - latest |
 
 ---
 
-## Deployment & Hosting
+## Despliegue y alojamiento
 
-### Option 1: Access via Remote Host
-Open the PS4 web browser and navigate directly http://webkitty.arabpixel.net/
-> In case the above link can not be resolved or similarly, you may want to attempt to use the following mirror of WebKitty: arabpixel.gitlab.io/WebKitty
-
-### Option 2: Local Hosting (PC / PS4 Server)
-1. Clone the repository:
+### Opción 1: alojamiento propio (PC / servidor en PS4)
+1. Clona el repositorio:
    ```bash
-   git clone https://github.com/ArabPixel/WebKitty.git
+   git clone <URL-de-tu-repositorio>.git
    ```
-2. Serve the directory using any standard Web server (e.g., Nginx, Apache, Python HTTP server, or **[PS4-Websrv](https://github.com/ArabPixel/ps4-websrv)**).
-3. Open the browser on your PS4, that's it!
+2. Sirve el directorio con cualquier servidor web estándar (Nginx, Apache, `python3 -m http.server`, o **[PS4-Websrv](https://github.com/ArabPixel/ps4-websrv)**).
+3. Abre la dirección en el navegador de la PS4 o en tu navegador para la vista previa.
+
+### Opción 2: alojamiento remoto
+Sube el contenido del repositorio a tu proveedor de alojamiento estático o a tu dominio propio. El proyecto no incluye un dominio fijo en `CNAME`.
 
 ---
 
-## TODO List
-- [ ] Support lower firmwares by adding other exploits
+## Desarrollo
 
----
+Si se modifica `includes/js/jailbreak.js`, hay que regenerar `includes/js/jailbreak-legacy.js`:
 
-## Screenshots
-
-<details>
-<summary><b>📸 Click here to view Screenshots & Previews</b></summary>
-<br>
-
-<table align="center" style="border: none;">
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/default-layout-1.png" width="350" alt="Default Layout: Initial Screen">
-      <br>
-      <b>Default Layout: Initial Screen</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/default-layout-2.png" width="350" alt="Default Layout: Exploit Screen">
-      <br>
-      <b>Default Layout: Exploit Screen</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/compact-layout.png" width="350" alt="Compact Layout (Combined)">
-      <br>
-      <b>Compact Layout (Combined)</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/compact-layout-vibrant.png" width="350" alt="Compact Layout (Combined, Vibrant)">
-      <br>
-      <b>Compact Layout (Vibrant)</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/settings-vibrant.png" width="350" alt="Settings">
-      <br>
-      <b>Settings</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/about-vibrant.png" width="350" alt="About">
-      <br>
-      <b>About</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/customization-vibrant.png" width="350" alt="Customization">
-      <br>
-      <b>Customization</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/about-catppuccino.png" width="350" alt="About Catppuccino">
-      <br>
-      <b>About Catppuccino</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/catppuccino-layout-1.png" width="350" alt="Catppuccino">
-      <br>
-      <b>Catppuccino: Initial Screen</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/catppuccino-layout-2.png" width="350" alt="Catppuccino">
-      <br>
-      <b>Catppuccino: Exploit Screen</b>
-    </td>
-  </tr>
-</table>
-
-</details>
-
----
-
-## Contribution
-
-You can contribute to WebKitty by:
-- Creating pull requests for new translations in the [`languages` folder](includes/js/languages).
-- Modifying, updating, or implementing new host features.
-- Reporting bugs or suggesting enhancements via [issues](https://github.com/ArabPixel/WebKitty/issues/new).
-- In case your PR has edits inside `jailbreak.js` file, do not forget to generate `jailbreak-legacy.js` by typing
-```
-npm install # in case you didn't install them already.
+```bash
+npm install
 npm run build
 ```
 
-> **Important:** If your PR includes a new file, don't forget to add it to the respective firmware-based manifest files!
+> **Importante:** si se añade un archivo nuevo, hay que agregarlo a los manifiestos de firmware correspondientes.
 
 ---
 
-## Copyright and Authors
+## Créditos y autoría
 
-AGPL-3.0-or-later (see [LICENSE](LICENSE)). Part of this repo belongs to the group `anonymous`. We refer to anonymous contributors as "anonymous" as well.
+### Personalización DCM
+- **DCM WEBKIT HOST:** rediseño visual, identidad, temas, marca y créditos de personalización por **DCM** · DCM RECORDS · DCM DEVELOPER.
+
+### Proyecto original: WebKitty
+Créditos originales conservados de **WebKitty** / **ArabPixel**:
+
+- **abc:** PSFree userland y Lapse kernel exploits.
+- **Al-Azif:** implementación modular (multi-archivo) de PSFree Lapse y workaround AIO.
+- **anonymous:** volcados de kernel de firmware PS4.
+- **Dr.Yenyen:** pruebas intensivas en múltiples firmwares.
+- **Feyzee61:** bundle PSFree lapse (archivo único) e implementaciones del exploit 6.7x.
+- **Fire30:** exploit userland Bad Hoist.
+- **GattoDev:** logotipo original de WebKitty.
+- **Jordy y Sonic-Iso:** proyecto original AI Slopkit.
+- **Nathan Fargo y ufm42:** exploit userland CSSFontFace.
+- **Desarrolladores de payloads:** por sus payloads.
+- **Nazky:** primer host tomado como referencia.
+- **qwertyoruiopz:** BPF Double Free.
+- **Raw Game:** implementación PS4 de Slopkit Lapse, Netctrl y SlopKit Relapse.
+- **sleirsgoevy:** exploit de kernel 6.7x.
+- **TheFlow:** exploit de kernel Netctrl.
+- **ufm42:** implementaciones CSSFontFace Netctrl, Lapse, Wobkot Lapse y Afterglow.
+- **m0zz:** implementación Afterglow de Slopkit.
+- **saudid0s y Mansour:** implementación Blackpool de Slopkit.
+- **Mansour:** fuente del jailbreak 14.05.
+
+Consulta los archivos correspondientes para ver contribuyentes adicionales.
 
 ---
 
-## Credits in no particular order
-- **abc:** For PSFree userland and Lapse kernel exploits.
-- **Al-Azif:** For the modular (multi-file) PSFree Lapse and AIO workaround implementations.
-- **anonymous:** For PS4 firmware kernel dumps.
-- **Dr.Yenyen:** For intensive multi-firmware testing.
-- **Feyzee61:** For the PSFree lapse bundle (single file) and 6.7x exploit implementations.
-- **Fire30:** For Bad Hoist userland exploit.
-- **GattoDev:** For the WebKitty logo.
-- **Jordy and Sonic-Iso:** Original AI Slopkit project.
-- **Nathan Fargo and ufm42:** For CSSFontFace userland exploit.
-- **Payload developers:** For their payloads.
-- **Nazky:** For being the first host I took a peek at.
-- **qwertyoruiopz:** for BPF Double Free
-- **Raw Game:** For AI implementing a PS4 port for the Slopkit Lapse and Netctrl and also SlopKit Relapse.
-- **sleirsgoevy:** For 6.7x kernel exploit. 
-- **TheFlow:** For Netctrl kernel exploit.
-- **ufm42:** For CSSFontFace Netctrl and Lapse and Wobkot Lapse and Afterglow implementations.
-- **m0zz:** For slopkit afterglow AI implementation
-- **saudid0s and Mansour:** For slopkit blackpool AI implementation
-- **Mansour:** for the source of 14.05 jailbreak
+## Licencia
 
-Check the appropriate files for any **extra** contributors. Unless otherwise stated, everything here can also be credited to us.
+AGPL-3.0-or-later (ver [LICENSE](LICENSE)). Parte del repositorio original pertenece al grupo `anonymous`. Parte del código conserva la autoría y las licencias del proyecto WebKitty de ArabPixel.

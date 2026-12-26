@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DCM">
+  <defs>
+    <linearGradient id="dcm-mark-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6FC3FF"/>
+      <stop offset="0.45" stop-color="#087BFF"/>
+      <stop offset="1" stop-color="#853BFF"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#070B14" stroke="url(#dcm-mark-grad)" stroke-width="2.6"/>
+  <polygon points="32,11 50,21.5 50,42.5 32,53 14,42.5 14,21.5" fill="none" stroke="#087BFF" stroke-opacity="0.4" stroke-width="1"/>
+  <ellipse cx="32" cy="32" rx="25" ry="8.5" transform="rotate(-28 32 32)" fill="none" stroke="#853BFF" stroke-opacity="0.7" stroke-width="1.5"/>
+  <polygon points="32,20 43,39 21,39" fill="none" stroke="#F2F4FF" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M32 26 L36 32 L32 38 L28 32 Z" fill="#6FC3FF"/>
+  <circle cx="32" cy="32" r="2.2" fill="#F2F4FF"/>
+  <circle cx="55" cy="21" r="2" fill="#6FC3FF"/>
+</svg>
