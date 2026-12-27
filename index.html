@@ -72,7 +72,7 @@
         <div class="dcm-glow dcm-glow-b"></div>
     </div>
     <main class="mainContainer">
-        <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
+        <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6
             opacity-100">
             <!-- Header Buttons -->
             <header class="dcm-topbar flex space-x-3 rtl:space-x-reverse">
@@ -98,7 +98,7 @@
                         </svg>
                     </button>
                     <button onclick="aboutPopup()"
-                        class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700  text-white/80 hover:text-white"
                         title="About">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                             viewBox="0 0 512 512">
@@ -107,7 +107,7 @@
                         </svg>
                     </button>
                     <button onclick="themePopup()"
-                        class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700  text-white/80 hover:text-white"
                         title="Theme Customization">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -148,9 +148,9 @@
                     </div>
                     <!-- PS Button -->
                     <button id="ps-logo-container" type="button"
-                        class="dcm-core-button relative group cursor-pointer flex flex-col items-center justify-center p-8 rounded-full bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:scale-102"
+                        class="dcm-core-button relative group cursor-pointer flex flex-col items-center justify-center p-8 rounded-full bg-white/5 hover:bg-white/10"
                         aria-label="Iniciar jailbreak">
-                    <svg id="ps-logo" class="w-32 h-32 transition-all duration-500 ease-in-out" viewBox="0 0 120 120"
+                    <svg id="ps-logo" class="w-32 h-32" viewBox="0 0 120 120"
                         fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
                             <linearGradient id="dcmCoreGrad" x1="0" y1="0" x2="1" y2="1">
@@ -176,7 +176,7 @@
                     <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
                 </div>
                     <button onclick="clearInterval(autoJbInterval);"
-                        class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors dcm-danger-btn"
+                        class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold  dcm-danger-btn"
                         id="stopAutoJb">
                         Stop Auto Jailbreak
                     </button>
@@ -209,20 +209,20 @@
                 <h3 class="text-xl font-semibold mb-4 dcm-card-title">Choose your HEN flavor</h3>
                 <div class="dcm-hen-options flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
                     <label
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700  cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
                         id="goldhen-label-initial">
                         <input type="radio" name="hen" value="GoldHEN" onchange="saveJbFlavor(this.name, this.value)"
                             class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
                         <span class="text-lg font-semibold text-white/90 select-none">GoldHEN</span>
                     </label>
                     <label id="PS4HEN-label-initial"
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700  cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
                         <input type="radio" name="hen" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)"
                             class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
                         <span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
                     </label>
                     <label id="nexHEN-label-initial"
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700  cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
                         <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
                             class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
                         <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
@@ -258,7 +258,7 @@
         </section>
 
         <!-- Exploit section -->
-        <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
+        <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white">
             <div class="dcm-center-header">
                 <a class="dcm-center-back" href="#initial-screen" aria-label="Volver al núcleo DCM">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 512 512"
@@ -280,7 +280,7 @@
                     <div class="flex justify-between w-auto" style="align-items: baseline;">
                         <h2 class="text-xl font-semibold mb-4" id="state">Exploit status</h2>
                         <button id="successRate" style="white-space: nowrap;"
-                            class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer"
+                            class="text-base font-semibold hover:border-bottom cursor-pointer"
                             onclick="clearStats()">
                             Success rate
                         </button>
@@ -314,7 +314,7 @@
                     </div>
                     <div id="exploitActions">
                         <button id="exploitRun"
-                            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-colors">
+                            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg ">
                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
                                 class="bi bi-play" viewBox="0 0 16 16" aria-hidden="true">
                                 <path
@@ -323,7 +323,7 @@
                             <span id="exploitRunLabel">Click to start</span>
                         </button>
                         <button id="autoJbTempStop"
-                            class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors">
+                            class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded ">
                             Pause Auto-Jailbreak Retries
                         </button>
                     </div>
@@ -339,7 +339,7 @@
                             </h2>
                             <header class="flex space-x-3 rtl:space-x-reverse hidden" id="header2">
                                 <button onclick="settingsPopup()"
-                                    class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700  text-white/80 hover:text-white"
                                     title="Settings">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
                                         class="bi bi-gear" viewBox="0 0 16 16">
@@ -350,7 +350,7 @@
                                     </svg>
                                 </button>
                                 <button onclick="aboutPopup()"
-                                    class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700  text-white/80 hover:text-white"
                                     title="About">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
                                         viewBox="0 0 512 512">
@@ -359,7 +359,7 @@
                                     </svg>
                                 </button>
                                 <button onclick="themePopup()"
-                                    class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700  text-white/80 hover:text-white"
                                     title="Theme Customization">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -376,10 +376,10 @@
                         </div>
                         <div class="flex items-center flex-col gap-2">
                             <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
-                                class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
+                                class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold  text-white border-transparent text-center"
                                 placeholder="PS4 IP Address">
                             <select style="background: transparent;" id="ps4FwSelect"
-                                class="hidden p-1 text-center rounded font-semibold transition-colors text-white">
+                                class="hidden p-1 text-center rounded font-semibold  text-white">
                                 <option selected hidden>PS4 FW</option>
                                 <option value="4.50">4.50</option>
                                 <option value="4.55">4.55</option>
@@ -505,7 +505,7 @@
                                         class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-blue-500"
                                         accept=".bin,.elf">
                                     <button id="sendCustomPayloadBtn" onclick="Loadpayloads('custom')"
-                                        class="hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white">
+                                        class="hover:bg-blue-700 p-1 rounded font-semibold  text-white">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20px"
                                             shape-rendering="geometricPrecision" text-rendering="geometricPrecision"
                                             image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
@@ -519,7 +519,7 @@
                         </div>
                     </div>
                     <a hidden
-                        class="secondHostBtn dcm-external-link w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                        class="secondHostBtn dcm-external-link w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50  text-white text-center"
                         href="./" style="text-decoration: none;">Load
                         payloads using a payload loader - External link</a>
                 </div>
@@ -597,7 +597,7 @@
             </div>
 
             <button onclick="aboutPopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors dcm-primary-btn"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold  dcm-primary-btn"
                 id="close-about">Close</button>
         </div>
     </div>
@@ -725,10 +725,10 @@
                     </label>
                     
                     <div id="autoJbTimer">
-                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold "
                             onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
                         <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
-                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold "
                             onclick="changeAutoJbTimer('-')" aria-label="Decrease delay">-</button>
                     </div>
                 </div>
@@ -746,17 +746,17 @@
                 </label>
             </div>
             <button onclick="ipGuess()"
-                class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold "
                 id="scanPayLoader">
                 Scan for payload loader server
             </button>
             <button onclick="shutdownServer()"
-                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
+                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold "
                 id="shutdownServerBtn">
                 Shutdown Server
             </button>
             <button onclick="settingsPopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold "
                 id="close-settings">Close</button>
         </div>
     </div>
@@ -877,7 +877,7 @@
                 </div>
             </div>
             <button onclick="themePopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold "
                 id="close-theme">Close</button>
         </div>
     </div>
@@ -892,13 +892,13 @@
             <div class="mt-6">
                 <h3 class="text-l font-bold mb-4">Select a temperature</h3>
                 <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold " id="60"
                         onclick="loadFanThreshold(this.id);">60°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70"
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold " id="70"
                         onclick="loadFanThreshold(this.id);">70°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80"
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold " id="80"
                         onclick="loadFanThreshold(this.id);">80°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85"
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold " id="85"
                         onclick="loadFanThreshold(this.id);">85°C</button>
                 </div>
             </div>
@@ -908,7 +908,7 @@
                 <small class="text-center" id="defaultTemp">Default</small>
             </div>
             <button onclick="chooseFanThreshold()"
-                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold "
                 id="close-fanChoose">
                 Close</button>
         </div>

@@ -12,21 +12,21 @@
 .cache-title {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #fff;
+    color: #f2f4ff;
     margin-bottom: 5px;
 }
 
 .cache-subtitle {
     font-size: 1rem;
-    color: rgba(255, 255, 255, 0.55);
+    color: #9299ad;
     min-height: 1.5em;
 }
 
 .progress-bar-wrap {
     width: 280px;
     height: 8px;
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 9999px;
+    background: rgba(111, 195, 255, 0.14);
+    border-radius: 6px;
     overflow: hidden;
     margin-top: 10px;
 }
@@ -34,9 +34,8 @@
 .progress-bar-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #3b82f6, #60a5fa);
-    border-radius: 9999px;
-    transition: width 0.3s ease;
+    background: linear-gradient(90deg, #087bff, #853bff);
+    border-radius: 6px;
 }
 
 #cacheFrame {

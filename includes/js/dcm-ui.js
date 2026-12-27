@@ -21,14 +21,19 @@
         var screen = document.getElementById('initial-screen');
         if (!source || !target) return;
         var raw = (source.textContent || '').trim();
-        var label = raw ? raw.toUpperCase() : 'EN ESPERA';
+        var normalized = raw.toLowerCase();
+        var isHeader = /^(exploit status|estado del exploit|état de l'exploit|exploit-status)$/.test(normalized);
+        var isWaiting = /esperando accion|waiting for user action/.test(normalized);
+        var isIdle = !raw || isHeader || isWaiting;
+        var label = isIdle ? 'EN ESPERA' : raw.toUpperCase();
         if (target.textContent !== label) target.textContent = label;
         if (screen) {
-            var normalized = raw.toLowerCase();
             var state = 'idle';
-            if (/success|successful|done|ready|completed/.test(normalized)) state = 'ready';
-            else if (/fail|error|failed/.test(normalized)) state = 'error';
-            else if (/running|progress|waiting|loading|starting|retry/.test(normalized)) state = 'busy';
+            if (!isIdle) {
+                if (/fail|error|failed|fallo|falló|fallido/.test(normalized)) state = 'error';
+                else if (/success|successful|exitoso|completado|done|ready|completed|listo/.test(normalized)) state = 'ready';
+                else if (/running|progress|progreso|loading|cargando|starting|iniciando|retry|reintent|attempt|intento|ejecutando/.test(normalized)) state = 'busy';
+            }
             screen.setAttribute('data-core-state', state);
         }
     }

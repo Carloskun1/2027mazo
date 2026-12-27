@@ -124,7 +124,7 @@ function renderPayloads(payloads) {
             payloadCard.onclick = function () {
                 Loadpayloads(payload);
             };
-            payloadCard.className = 'payload payload-card relative group cursor-pointer duration-300 transform hover:scale-102';
+            payloadCard.className = 'payload payload-card relative group cursor-pointer';
             payloadCard.dataset.payloadId = payload.id;
 
             var specificFwHtml = payload.specificFW ? '<p style="color: orange;">' + payload.specificFW + '</p>' : '';
