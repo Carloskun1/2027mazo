@@ -1,8 +1,10 @@
 // DCM visual layer: mirrors exploit telemetry on the home core and keeps external-host links on this host.
 (function () {
+    var httpsOnlyHosts = /(^|\.)(github\.io|githubusercontent\.com|netlify\.app|vercel\.app|pages\.dev|web\.app|firebaseapp\.com|surge\.sh|onrender\.com)$/i;
+
     function currentHostHttpUrl() {
         var path = window.location.pathname + window.location.search + window.location.hash;
-        if (window.location.protocol === 'https:') {
+        if (window.location.protocol === 'https:' && !httpsOnlyHosts.test(window.location.hostname)) {
             return 'http://' + window.location.host + path;
         }
         return path || './';
